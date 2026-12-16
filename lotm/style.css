@@ -1,0 +1,86 @@
+/* Lord of Mysteries: a newspaper masthead over a gaslit street. Without effect.js this is the finished still. */
+:root{--focus:var(--lotm-signal);background:var(--lotm-ground)}
+body{font:400 19px/1.5 "Old Standard",Georgia,serif;font-synthesis:none;color:var(--lotm-ink);background:var(--lotm-ground)}
+.skip{--focus:var(--lotm-signal)}
+.hero{position:relative;height:100svh;min-height:640px;overflow:clip;isolation:isolate;touch-action:pan-y;--lx:22;--ly:59;--lr:340}
+
+/* ---- art. --lx and --ly are the lamp's place in percent of the scene, --lr its reach in pixels */
+.world__art{position:absolute;inset:0;overflow:clip;view-transition-name:cover-lotm}
+/* the scene box has the painting's proportion, so painting, engraving and fog always line up */
+.scene{position:absolute;--r:calc(3000/1939);height:max(100%,100vw/var(--r));aspect-ratio:3000/1939;left:50%;top:0;transform:translateX(-50%)}
+.scene>*{position:absolute;inset:0;width:100%;height:100%}
+.engraving{--m:radial-gradient(circle calc(var(--lr)*1px) at calc(var(--lx)*1%) calc(var(--ly)*1%),#000 0 45%,#0006 72%,#0000 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.fogstill{background:radial-gradient(circle 360px at 22% 59%,#0000 0 40%,#6f7d7266 80%,#6f7d7299 100%)}
+#fog{position:absolute;inset:0;width:100%;height:100%;display:none}
+.is-live .fogstill{display:none}
+.is-live #fog{display:block}
+/* keeps the text legible over the picture: do not lighten it */
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,#101b17e0 0,#101b17b8 17%,#101b1700 34%,#101b1700 50%,#101b1799 63%,#101b17d9 80%,#101b17f2 100%)}
+
+/* ---- text */
+.world__copy{position:absolute;inset:0;padding:24px 40px 36px;view-transition-name:world-copy}
+.ears{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;font-size:18px;padding-bottom:11px;border-bottom:4px solid var(--lotm-ink)}
+.ears>:last-child{text-align:right}
+.ears i{font-size:19px}
+.ears a{justify-self:start;padding:10px 4px;margin:-10px -4px;text-underline-offset:5px;text-decoration-thickness:1px}
+.ears a:hover{text-decoration-thickness:2px}
+h1{font:clamp(30px,4.66vw,84px)/1 "Diplomata SC",Georgia,serif;text-align:center;white-space:nowrap;padding:20px 0 18px;margin-top:3px;border:solid var(--lotm-ink);border-width:1px 0}
+.story{position:absolute;left:43%;bottom:36px;width:min(490px,34vw,57vw - 322px);outline:0}
+.lead{font-size:23px;line-height:1.38;text-wrap:pretty}
+.note{margin-top:14px;color:var(--lotm-quiet);font-size:17px;line-height:1.45}
+.phone-only{display:none}
+.actions{display:flex;align-items:center;gap:28px}
+.go{display:inline-flex;align-items:center;min-height:50px;margin-top:20px;padding:0 22px;border:1px solid var(--lotm-signal);box-shadow:0 0 0 3px var(--lotm-ground),0 0 0 4px var(--lotm-signal);color:var(--lotm-signal);text-decoration:none;font-size:20px;white-space:nowrap;transition:background-color var(--t-in),color var(--t-in)}
+.go:hover,.go:focus-visible{background:var(--lotm-signal);color:var(--lotm-ground)}
+.go:active{transform:translateY(1px)}
+.go:focus-visible{outline-offset:7px}
+.still{margin-top:20px;min-height:48px;background:none;border:0;padding:0;color:var(--lotm-quiet);font:400 18px/1 "Old Standard",Georgia,serif;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.still:hover{text-decoration-thickness:2px}
+.hand{position:absolute;right:40px;bottom:36px;display:flex;gap:22px}
+.hand a{width:118px;text-decoration:none;font-size:16px;line-height:1.2;text-align:center;transition:transform 220ms var(--ease-out)}
+.hand img{width:118px;height:197px;background:#15241Fe6;margin-bottom:10px;opacity:.85;transition:opacity 220ms var(--ease-out)}
+.hand a:hover,.hand a:focus-visible{transform:translateY(-6px)}
+.hand a:hover img,.hand a:focus-visible img{opacity:1}
+
+/* low laptop screens */
+@media(min-width:1200px) and (max-height:760px){.lead{font-size:20px}.note{font-size:16px;margin-top:10px}}
+@media(min-width:761px) and (max-width:1199px){
+ .story{left:36%;width:40vw}.lead{font-size:20px}.note{font-size:16px}
+ .hand{gap:14px}.hand a{width:84px;font-size:14.5px}.hand img{width:84px;height:140px}
+}
+@media(min-width:761px) and (max-width:960px){
+ .story{left:40px;width:calc(100vw - 310px)}
+ .ears{font-size:15px;white-space:nowrap}.ears i{font-size:15px}
+}
+/* upright tablets: the scene is much wider than the screen, so show its left part, where the street lamp is */
+@media(min-width:761px) and (max-aspect-ratio:1/1){.scene{left:0;transform:none}}
+@media(max-width:760px){
+ .hero{--lr:210}
+ /* the street lamp, 22% across the scene, stands at mid-screen */
+ .scene{left:0;height:74%;transform:translateX(min(0px,50vw - 22%));-webkit-mask-image:linear-gradient(#000 70%,#0000);mask-image:linear-gradient(#000 70%,#0000)}
+ .fogstill{background:radial-gradient(circle 220px at 22% 59%,#0000 0 40%,#6f7d7266 80%,#6f7d7299 100%)}
+ /* measured from the foot, like the text it protects */
+ .veil{background:linear-gradient(180deg,#101b17e8 0,#101b17c8 17%,#101b1700 30%,#101b1700 calc(100% - 523px),#101b17d8 calc(100% - 371px),#101b17f5 100%)}
+ .world__copy{padding:14px 20px 22px}
+ .ears{grid-template-columns:1fr auto;font-size:15px;white-space:nowrap}.ears i{display:none}
+ .ears a{padding-block:13px;margin-block:-13px}
+ h1{font-size:7.95vw;line-height:1.12;white-space:normal;padding:10px 0 9px}
+ .story{left:20px;right:20px;width:auto;bottom:118px}
+ .lead{font-size:19px;line-height:1.34}.note{font-size:15.5px;margin-top:8px}.phone-only{display:inline}
+ .actions{margin-top:14px}.go,.still{margin-top:0}.go{min-height:46px;font-size:18px}
+ .hand{left:20px;right:20px;bottom:18px;gap:14px}
+ .hand a{flex:1;display:flex;gap:10px;align-items:center;text-align:left;font-size:14.5px}
+ .hand img{width:48px;height:80px;margin:0}
+}
+/* very small phones: the picture first, then the text in the normal flow */
+@media(max-width:360px),(max-width:760px) and (max-height:700px){
+ .hero{height:auto;min-height:0}
+ .world__art{position:relative;inset:auto;height:46svh}
+ .scene{height:150%;top:-22%}
+ .veil{background:linear-gradient(180deg,#15241f00 60%,var(--lotm-ground) 100%)}
+ .world__copy{position:static;padding:14px 20px 24px}
+ .story,.hand{position:static}
+ .story{margin-top:18px}.hand{margin-top:22px}
+}
+@media(max-width:384px){.ears{font-size:14px;column-gap:12px}}
+@media(max-width:360px){.ears{font-size:13px;column-gap:14px}.ears>:last-child{white-space:normal}.actions{gap:18px}.go{padding:0 16px}}

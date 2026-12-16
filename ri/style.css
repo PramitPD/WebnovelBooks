@@ -1,0 +1,102 @@
+/* Reverend Insanity: an almost empty sheet with one ink form. Without effect.js the ink is the still cicada. */
+body{background:var(--ri-ground);color:var(--ri-ink);font:500 18px/1.62 "Zen Old Mincho",Georgia,serif;font-synthesis:none;--focus:var(--ri-ink)}
+.skip{background:var(--ri-ink);color:var(--ri-ground);font:500 16px/1 "Zen Old Mincho",Georgia,serif}
+
+.hero{position:relative;height:100svh;min-height:660px;overflow:clip}
+.world__art{position:absolute;inset:0;overflow:clip;view-transition-name:cover-ri}
+.world__copy{position:absolute;inset:0;view-transition-name:world-copy}
+
+.plum{position:absolute;right:-60px;bottom:-40px;width:auto;height:106%;opacity:.34}
+.ink{position:absolute;left:53%;top:47%;width:min(86svh,58vw);aspect-ratio:1;transform:translate(-32%,-50%)}
+.ink>*{position:absolute;inset:0;width:100%;height:100%}
+.ink img{transition:opacity 400ms linear}
+.ink__glyph{opacity:0}
+.ink.is-glyph .ink__glyph{opacity:1}
+.ink.is-glyph .ink__cicada{opacity:0}
+.ink.is-drawn img,.ink.is-waiting img{visibility:hidden}
+.ink__live{visibility:hidden}
+.ink.is-drawn .ink__live{visibility:visible}
+
+h1{position:absolute;left:56px;top:15%;font:400 clamp(58px,8.5vw,140px)/.98 "Yuji Boku",Georgia,serif;letter-spacing:-.02em}
+h1 span{display:block}
+h1 span+span{margin-left:.62em}
+.story{position:absolute;left:60px;bottom:48px;width:min(430px,32vw)}
+.story p+p{margin-top:12px}
+.story .facts{color:var(--ri-quiet);font-size:16px;line-height:1.55}
+.act{display:flex;align-items:center;gap:24px;margin-top:20px;white-space:nowrap}
+.go{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline 2px;text-underline-offset:7px;transition:text-decoration-thickness var(--t-in)}
+.go:hover,.go:focus-visible{text-decoration-thickness:4px}
+.turn{min-width:8.95em;min-height:48px;padding:0 20px;border:0;background:var(--ri-signal);color:var(--ri-ground);transition:background-color var(--t-in)}
+.turn:hover,.turn:focus-visible{background:var(--ri-ink)}
+.turn:active{transform:translateY(1px)}
+
+.rail{position:absolute;right:0;top:0;bottom:0;width:76px;padding:32px 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.rail a{position:relative;width:44px;line-height:44px;writing-mode:vertical-rl;text-orientation:sideways;text-decoration:none;white-space:nowrap;font-size:17px}
+.rail a::before,.rail a::after{content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:var(--ri-quiet)} /* the quiet rule that marks a link */
+.rail a::before{z-index:1;width:2px;background:currentColor;transform:scaleY(0);transform-origin:top;transition:transform var(--t-in) var(--ease-out)}
+.rail a:hover::before,.rail a:focus-visible::before{transform:none}
+.seal{width:44px;height:44px;display:grid;place-items:center;background:var(--ri-signal);color:var(--ri-ground);font:32px/1 "Ma Shan Zheng",serif}
+.gloss{position:absolute;right:372px;bottom:48px;width:200px;font-size:16px;line-height:1.5}
+.gloss b{font:400 30px/1 "Ma Shan Zheng",serif}
+
+@media (min-width:761px) and (max-width:1199px){
+  .story{width:37vw;font-size:17px}
+  .gloss{display:none}
+  .ink{left:62%;width:min(86svh,54vw)}
+  .act{gap:18px}
+}
+@media (min-width:761px) and (max-width:960px){.ink{left:59%;width:min(86svh,51vw)}} /* keeps the wing off the side links */
+/* Low screens: title and story share the left column, so both tighten */
+@media (min-width:761px) and (max-height:860px){
+  h1{top:8%;font-size:clamp(58px,min(8.5vw,13.4svh),140px)}
+}
+@media (min-width:761px) and (max-height:760px){
+  h1{top:6%}
+  .story{bottom:30px;font-size:17px;line-height:1.5}
+  .story .facts{font-size:15px;line-height:1.5}
+  .story p+p{margin-top:8px}
+  .act{margin-top:12px}
+  .rail{padding:20px 0}
+  .gloss{bottom:30px}
+}
+@media (max-width:760px){
+  .plum{height:74%;right:-120px;bottom:24%;opacity:.22}
+  /* One column from the foot up; the ink takes the room that is left above the title */
+  .hero{--title:min(17.2vw,92px);--text:328px;--room:calc(100svh - var(--text) - 1.35*var(--title))}
+  .ink{left:0;top:min(31%,var(--room)/2);width:min(84vw,var(--room));transform:translate(0,-50%)}
+  .world__copy{display:flex;flex-direction:column;justify-content:flex-end;padding:0 64px 18px 20px}
+  h1,.story{position:static;width:auto}
+  h1{margin:0 -44px 22px 0;font-size:var(--title)}
+  .story{font-size:15.5px;line-height:1.5}
+  .story .facts{font-size:14px;line-height:1.45}
+  .story p+p{margin-top:7px}
+  .act{margin-top:10px;gap:16px}
+  .turn{padding:0 14px;min-width:8.5em}
+  .rail{width:52px;padding:16px 0}
+  .rail a{font-size:14.5px}
+  .gloss{display:none}
+}
+@media (max-width:389px){.hero{--text:352px}}
+
+/* Very small phones: the ink first, then one column. The side links keep the right edge. */
+@media (max-width:360px),(max-width:760px) and (max-height:700px){
+  .hero{height:auto;min-height:0}
+  .ink{top:0;left:calc((100vw - 52px)/2);width:min(46svh,100vw - 72px);transform:translate(-50%,0)}
+  .plum{height:600px;top:0;bottom:auto}
+  .world__copy{display:block;position:relative;inset:auto;padding:calc(46svh + 8px) 64px 24px 20px}
+  .act{flex-wrap:wrap;gap:4px 16px}
+  .rail{bottom:auto;height:max(100svh,520px)}
+}
+/* Too short for upright links, for example at 200% zoom: they become a row along the top edge */
+@media (max-width:760px) and (max-height:560px){
+  .hero{--row:52px}
+  .ink{top:var(--row);left:50%}
+  .world__copy{padding:calc(var(--row) + 46svh + 8px) 20px 24px}
+  h1{margin-right:0}
+  .rail{left:0;top:4px;width:auto;height:auto;padding:0 20px;flex-flow:row wrap;justify-content:flex-start;gap:0 18px}
+  .rail a{width:auto;writing-mode:horizontal-tb;font-size:14px;margin:0 -6px;padding:0 6px;outline-offset:-1px} /* keeps the ring inside the window */
+  .rail a::before,.rail a::after{left:6px;right:6px;top:auto;bottom:9px;width:auto;height:1px}
+  .rail a::before{height:2px;transform:scaleX(0);transform-origin:left}
+  .seal{display:none}
+}
+@media (max-width:500px) and (max-height:560px){.hero{--row:96px}}

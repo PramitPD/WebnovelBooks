@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lord of Mysteries, without spoilers | Before Chapter One</title>
+<meta name="description" content="What Lord of Mysteries is about, how long it is and where to read it officially, with nothing given away.">
+<meta name="theme-color" content="#15241F">
+<link rel="icon" href="../shared/svg/favicon.svg" type="image/svg+xml">
+<!-- font preload, on a server only: from file:// Chrome refuses it and logs an error -->
+<script>if(location.protocol!=='file:')document.head.insertAdjacentHTML('beforeend','<link rel="preload" href="../shared/fonts/diplomata-sc.woff2" as="font" type="font/woff2" crossorigin>')</script>
+<link rel="stylesheet" href="../shared/css/fonts.css">
+<link rel="stylesheet" href="../shared/css/base.css">
+<link rel="stylesheet" href="style.css">
+<!-- blocking="render": without it Chrome can paint before the styles that switch on the page transition, and drops it -->
+<script defer blocking="render" src="effect.js"></script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the text</a>
+<main class="hero" id="hero">
+
+  <!-- back to front: painting, gold engraving, still fog, live fog, shade for the text -->
+  <div class="world__art" aria-hidden="true">
+    <div class="scene" id="scene">
+      <img src="../shared/img/lotm-hero.webp" width="2400" height="1551" alt="" fetchpriority="high">
+      <img class="engraving" src="../shared/svg/lotm-engraving.svg" width="3000" height="1939" alt="">
+      <div class="fogstill"></div>
+    </div>
+    <canvas id="fog"></canvas>
+    <div class="veil"></div>
+  </div>
+
+  <div class="world__copy">
+    <div class="ears">
+      <a href="../index.html">Before Chapter One</a>
+      <i>By Cuttlefish That Loves Diving</i>
+      <span>About 1,400 chapters, complete</span>
+    </div>
+    <h1>Lord of Mysteries</h1>
+
+    <div class="story" id="story" tabindex="-1">
+      <p class="lead">A young man from present-day China wakes in someone else’s body, in a world of guns, factories, airships and early computing engines. Under the soot is a hidden society of potions, divination and dangerous sealed objects.</p>
+      <p class="note"><span class="phone-only">By Cuttlefish That Loves Diving. </span>Contains violence, gore, supernatural horror, and a suicide in its opening.<span id="hint" hidden> Move the lamp to see what the fog covers.</span></p>
+      <div class="actions">
+        <a class="go" href="../index.html#read-lotm">Where to read it</a>
+        <button class="still" id="toggle" type="button" hidden>Stop the fog</button>
+      </div>
+    </div>
+
+    <nav class="hand" aria-label="Other novels">
+      <a href="../orv/index.html"><img src="../shared/svg/card-orv.svg" width="120" height="200" alt="">Omniscient Reader’s Viewpoint</a>
+      <a href="../ri/index.html"><img src="../shared/svg/card-ri.svg" width="120" height="200" alt="">Reverend Insanity</a>
+    </nav>
+  </div>
+</main>
+</body>
+</html>

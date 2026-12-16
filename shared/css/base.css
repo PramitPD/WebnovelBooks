@@ -1,0 +1,26 @@
+/* Shared by all four pages. Owner: builder A. Builder B links it and does not edit it. */
+:root{
+  --lotm-ground:#15241F; --lotm-ink:#F2DFB4; --lotm-quiet:#C9BE9C; --lotm-signal:#F0B24A;
+  --orv-ground:#14308C;  --orv-ink:#EAF0FF;  --orv-quiet:#B9C9FF;  --orv-signal:#FF9B5E; --orv-deep:#0B1C57; --orv-panel:#EDF2FF; --orv-rust:#B23A08;
+  --ri-ground:#C7D2C6;   --ri-ink:#131A16;   --ri-quiet:#3A463E;   --ri-signal:#8E2A1E;  --ri-moon:#D6DEBE;
+  --home-ground:#B9B5AD; --home-ink:#1C1A18; --home-quiet:#3B3833; --home-raised:#CFCBC3;
+  --ease-out:cubic-bezier(.2,.8,.2,1); --ease-io:cubic-bezier(.65,0,.35,1); --t-in:160ms; --t-out:120ms;
+  --focus:currentColor;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+img,svg,canvas{display:block;max-width:none}
+a{color:inherit}
+button{font:inherit;color:inherit;border-radius:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:5px}
+.skip{position:absolute;left:16px;top:-80px;z-index:99;padding:14px 18px;background:var(--home-ink);color:var(--home-raised);font:600 16px/1 Besley,Georgia,serif}
+.skip:focus{top:16px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-group(*){animation-duration:460ms;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:260ms}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

@@ -1,0 +1,95 @@
+/* The three books: geometry and materials. Owner: builder A.
+   1em = 1/60 of the book's height (--bh), so every size scales with it.
+   Depth --d follows the chapter count: chapters x 0.0072em. If a count changes, change --d here
+   and the matching .slot width in home.css.
+   Never put filter, opacity below 1, overflow or a view-transition name on .book itself: each flattens it. */
+.book{--w:39.6em;--h:60em;position:absolute;left:0;top:0;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);font-size:calc(var(--bh)/60);font-synthesis:none;transform-style:preserve-3d;display:block;color:inherit;text-decoration:none}
+.book--lotm{--d:10.1em}.book--orv{--d:4em}.book--ri{--d:16.8em}
+.book>*,.book__cover>*{position:absolute;display:block;box-sizing:border-box;backface-visibility:hidden}
+.book__front,.book__back{inset:0}
+/* the front board. --open turns it about its left edge, where it meets the spine: 0deg shut, -150deg wide open */
+.book .book__cover{inset:0;transform-origin:0 50%;transform:translateZ(calc(var(--d)/2)) rotateY(var(--open,0deg));transform-style:preserve-3d;backface-visibility:visible}
+/* boards are .4em thick; inside them, a plain endpaper with the cover material turned in round it */
+.book__inside{inset:0;transform:rotateY(180deg) translateZ(.4em)}
+.book__backin{inset:0;transform:translateZ(calc(var(--d)/-2 + .4em))}
+.book__inside,.book__backin{background:linear-gradient(var(--paper),var(--paper)) 50% 50%/calc(100% - 1.6em) calc(100% - 1.6em) no-repeat var(--board)}
+.book__inside::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#05080acc,#05080a66 7%,#05080a3d 30%,#05080a3d);opacity:var(--shade-inside,0)}
+.book__edge{background:var(--board)}
+.book__edge--side{top:0;left:calc(100% - .2em);width:.4em;height:100%;transform:translateZ(-.2em) rotateY(90deg)}
+.book__edge--top,.book__edge--foot{left:0;width:100%;height:.4em}
+.book__edge--top{top:-.2em;transform:translateZ(-.2em) rotateX(90deg)}
+.book__edge--foot{bottom:-.2em;transform:translateZ(-.2em) rotateX(-90deg)}
+.book--lotm{--board:#1F3A31;--paper:#B4934F}.book--orv{--board:#0B1C57;--paper:#F28A49}.book--ri{--board:#1B231E;--paper:#8E2A1E}
+/* the first page lies on the page block, which stays where it is */
+.book__page{left:.4em;right:.6em;top:.6em;bottom:.6em;transform:translateZ(calc(var(--d)/2 - .45em));overflow:hidden;text-align:center}
+.book__page::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05080a,#05080a99 5%,#05080a55 22%,#05080a40);opacity:var(--cast,0)}
+.book__title,.book__now{white-space:nowrap;position:absolute;left:0;right:0}
+.book--lotm .book__page{background:#EADFC0;color:#2B2115}
+.book--lotm .book__page::before{content:"";position:absolute;inset:2.2em;border:.5em double #2B2115}
+.book--lotm .book__title{top:5em;font:3em/1.3 "Diplomata SC",Georgia,serif}
+.book--lotm .book__now{top:11.3em;font:italic 3em/1.2 "Old Standard",Georgia,serif}
+.book--orv .book__page{background:#EDF2FF;color:#0B1C57;text-align:left;border-top:1.2em solid #FF9B5E}
+.book--orv .book__title{left:.5em;top:1.1em;font:6.6em/.98 "Do Hyeon","Segoe UI",system-ui,sans-serif}
+.book--orv .book__now{left:1.06em;top:13.6em;padding-top:.8em;right:1.06em;border-top:.12em solid #0B1C57;font:600 2.75em/1.2 "Carriage Sans","Segoe UI",system-ui,sans-serif}
+.book--ri .book__page{background:#DCE1D0;color:#131A16;text-align:left}
+.book--ri .book__title{left:.6em;top:2.1em;font:6em/1.02 "Yuji Boku",Georgia,serif}
+.book--ri .book__now{left:1.2em;top:13em;padding-left:.6em;border-left:.22em solid #8E2A1E;font:500 2.85em/1.5 "Zen Old Mincho",Georgia,serif}
+.book__back{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.book__spine{width:var(--d);height:100%;left:calc(var(--d)/-2);transform:rotateY(-90deg)}
+.book__fore{width:calc(var(--d) - .9em);height:calc(100% - 1.2em);top:.6em;right:calc(var(--d)/-2 + .45em + .6em);transform:rotateY(90deg)}
+.book__top,.book__foot{left:.4em;width:calc(100% - 1em);height:calc(var(--d) - .9em)}
+.book__top{top:calc(var(--d)/-2 + .45em + .6em);transform:rotateX(90deg)}
+.book__foot{bottom:calc(var(--d)/-2 + .45em + .6em);transform:rotateX(-90deg)}
+/* one light, upper left and in front. --shade-* are 0..1 and set by the pose; the static values suit the rest pose */
+.book__front::after,.book__spine::after,.book__fore::after{content:"";position:absolute;inset:0;background:#05080a;pointer-events:none}
+.book__front::after{opacity:var(--shade-front,.04)}.book__spine::after{opacity:var(--shade-spine,.24)}.book__fore::after{opacity:var(--shade-fore,.2)}
+.book img,.book svg{position:absolute;display:block}
+/* flat spine, used on the shelf when the page is not live (no JavaScript, reduced motion) */
+.slot__flat{--shade-spine:0;position:absolute;inset:0;font-size:calc(var(--sh)/60)}.slot__flat .book__spine{position:absolute;inset:0;left:0;width:100%;transform:none}
+/* ---- LOTM: worn bookcloth, pasted picture plate, gilt */
+.book--lotm .book__front,.book--lotm .book__back,.book--lotm .book__spine{background:url(../img/tile-cloth.webp) 0 0/8em,#1F3A31;background-blend-mode:soft-light;border-radius:.2em}
+.book--lotm .book__front{box-shadow:inset 0 0 .5em .1em #0a1512,inset 0 0 0 .14em #9d8a5a55}
+.lotm-plate{position:absolute;left:7em;top:10em;width:29.1em;height:45.5em;box-shadow:0 0 0 .1em #0c1714,inset 0 0 1em #000}
+.lotm-plate img{inset:0;width:100%;height:100%}
+.foil{opacity:var(--foil,1)}
+.lotm-t{position:absolute;left:1.35em;right:0;top:.82em;text-align:center;font:2.62em/1.1 "Diplomata SC",Georgia,serif;color:#E9C376;text-shadow:0 .05em .04em #0008;white-space:nowrap}
+.lotm-a{position:absolute;left:7em;width:29.1em;top:56.8em;text-align:center}.lotm-a b{font:italic 1.55em/1 "Old Standard",Georgia,serif;color:#E9C376}
+.book__hinge{left:0;top:0;width:4em;height:100%;background:linear-gradient(90deg,#0007,#fff1 14%,#0000 40%,#0000 58%,#000a 72%,#fff2 88%,#0000);transform:translateZ(.02em)}
+.lotm-wear{position:absolute;inset:0;border-radius:.2em;background:radial-gradient(1.6em 1.6em at 100% 0,#b59f76 20%,#7a6a4c88 55%,#0000),radial-gradient(1.9em 1.5em at 100% 100%,#b59f76 24%,#7a6a4c88 55%,#0000),linear-gradient(0deg,#a8946a99,#0000 .3em),linear-gradient(180deg,#a8946a77,#0000 .22em),linear-gradient(270deg,#a8946a77,#0000 .2em)}
+/* spine, top to bottom: author, two bands, the title on its own lettering piece, two bands, series name.
+   The bands never run behind the title. */
+.lotm-sp{--band:linear-gradient(180deg,#0006,#fff3 22%,#ffffff0a 55%,#0007 78%,#0000);position:absolute;inset:0;color:#E9C376;background:var(--band) 0 7.1em/100% 1.4em no-repeat,var(--band) 0 9em/100% 1.4em no-repeat,var(--band) 0 50.4em/100% 1.4em no-repeat,var(--band) 0 52.3em/100% 1.4em no-repeat,linear-gradient(90deg,#0008,#fff2 22%,#0000 50%,#0007)}
+.lotm-sp b{position:absolute;left:.7em;right:.7em;top:11.3em;height:38.2em;background:#11221ce6;box-shadow:inset 0 0 0 .13em #E9C37699}
+.lotm-sp b>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-orientation:sideways;font:3.2em/1.2 "Diplomata SC",Georgia,serif;text-align:center;white-space:nowrap;color:#F4D48C}
+.lotm-sp i{position:absolute;left:0;right:0;font:italic 1.5em/1.08 "Old Standard",Georgia,serif;text-align:center}
+.lotm-sp i:first-child{top:1em}.lotm-sp i:last-child{bottom:1.1em}
+.book--lotm .book__fore{background:repeating-linear-gradient(90deg,#d3c197 0 .07em,#b39d70 .07em .13em,#cdb98c .13em .22em)}
+.book--lotm .book__top,.book--lotm .book__foot{background:linear-gradient(90deg,#0007,#0000 6%),repeating-linear-gradient(0deg,#c9a24d 0 .07em,#9c7a34 .07em .14em,#dcb866 .14em .24em)}
+/* ---- ORV: new laminated jacket, sprayed orange edges */
+.book--orv .book__front,.book--orv .book__back,.book--orv .book__spine{background:#0B1C57;border-radius:.12em;overflow:hidden}
+.book--orv .book__front img{inset:0;width:100%;height:100%;object-fit:cover}
+.book--orv .book__front svg{inset:0;width:100%;height:100%}
+.orv-panel{position:absolute;left:3.4em;right:3.4em;bottom:3.6em;background:#EDF2FF;color:#0B1C57;padding:1.5em 1.7em 1.35em}
+.orv-panel b{display:block;font:3.86em/.98 "Do Hyeon","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}
+.orv-panel>span{display:flex;justify-content:space-between;margin-top:.9em;font:600 1.35em/1 "Carriage Sans","Segoe UI",system-ui,sans-serif}
+.orv-gloss{position:absolute;inset:-20% -60%;background:linear-gradient(112deg,#0000 40%,#ffffff2e 46%,#ffffff0d 52%,#0000 53%);transform:translateX(var(--gloss,0%))}
+.book--orv .book__hinge{background:linear-gradient(90deg,#fff3,#0000 8%,#0000 34%,#0005 42%,#fff2 50%,#0000 60%)}
+.orv-sp{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:2.4em 0;color:#EAF0FF;background:linear-gradient(90deg,#0005,#fff2 30%,#0000 60%,#0004)}
+.orv-sp b{writing-mode:vertical-rl;text-orientation:sideways;font:2.5em/1 "Do Hyeon","Segoe UI",system-ui,sans-serif;white-space:nowrap}.orv-sp i{width:1.4em;height:1.4em;border:.34em solid #FF9B5E;border-radius:50%}
+.orv-sp u{writing-mode:vertical-rl;text-orientation:sideways;font:600 1.3em/1 "Carriage Sans","Segoe UI",system-ui,sans-serif;text-decoration:none}
+.book--orv .book__fore,.book--orv .book__top,.book--orv .book__foot{background:linear-gradient(90deg,#0003,#0000 20%,#0000 80%,#0003),repeating-linear-gradient(90deg,#ff9b5e 0 .06em,#ee7f3d .06em .12em)}
+.book--orv .book__top,.book--orv .book__foot{background:repeating-linear-gradient(0deg,#ff9b5e 0 .06em,#ee7f3d .06em .12em)}
+/* ---- RI: a cloth wrap case holding six thin volumes, open at head, foot and fore-edge */
+.book--ri .book__front,.book--ri .book__back,.book--ri .book__spine{background:url(../img/tile-cloth.webp) 0 0/6em,#1B231E;background-blend-mode:soft-light}
+.ri-pic{position:absolute;left:1.5em;right:1.5em;top:1.5em;bottom:1.5em;overflow:hidden}
+.ri-pic>img:first-child{inset:0;width:100%;height:100%;object-fit:cover}
+.ri-pic>img:last-child{width:27em;height:auto;left:7.2em;top:16em;transform:rotate(-14deg)}
+.ri-slip{position:absolute;right:.74em;top:.74em;width:1.36em;padding:.24em 0 .2em;background:#D6DEBE;color:#131A16;text-align:center;font:4.6em/1.12 "Ma Shan Zheng",Georgia,serif;box-sizing:border-box}
+.ri-t{position:absolute;left:3.4em;bottom:3.2em;color:#D6DEBE}.ri-t b{display:block;font:5.5em/1 "Yuji Boku",Georgia,serif}.ri-t span{display:block;margin-top:.7em;font:500 1.5em/1 "Zen Old Mincho",Georgia,serif}
+.book--ri .book__hinge{display:none}
+.ri-sp{position:absolute;inset:0;color:#D6DEBE;background:linear-gradient(90deg,#0007,#fff1 12%,#0000 55%,#0006)}
+.ri-sp .slip{position:absolute;left:50%;top:4em;width:8.4em;margin-left:-4.2em;height:38em;background:#D6DEBE;color:#131A16;display:grid;place-items:center}
+.ri-sp .slip b{writing-mode:vertical-rl;text-orientation:sideways;font:3.4em/1 "Yuji Boku",Georgia,serif;white-space:nowrap}
+.ri-sp .zh{position:absolute;left:0;right:0;bottom:.95em;text-align:center;font:3.4em/1.08 "Ma Shan Zheng",Georgia,serif}
+.book--ri .book__fore{background:repeating-linear-gradient(90deg,#0000 0 2.35em,#0d120f 2.35em 2.65em),repeating-linear-gradient(90deg,#cfd0bb 0 .08em,#a6a994 .08em .15em)}
+.book--ri .book__top,.book--ri .book__foot{background:repeating-linear-gradient(0deg,#0000 0 2.35em,#0d120f 2.35em 2.65em),repeating-linear-gradient(0deg,#cfd0bb 0 .08em,#a6a994 .08em .15em)}

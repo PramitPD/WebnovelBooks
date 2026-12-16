@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before Chapter One: three webnovels, without spoilers</title>
+<meta name="description" content="Spoiler-free introductions to Lord of Mysteries, Omniscient Reader’s Viewpoint and Reverend Insanity, with official places to read them.">
+<meta name="theme-color" content="#15241F">
+<link rel="icon" href="shared/svg/favicon.svg" type="image/svg+xml">
+<!-- font preload, on a server only: from file:// Chrome refuses it and logs an error -->
+<script>if(location.protocol!=='file:')document.head.insertAdjacentHTML('beforeend','<link rel="preload" href="shared/fonts/besley-var.woff2" as="font" type="font/woff2" crossorigin>')</script>
+<link rel="stylesheet" href="shared/css/fonts.css">
+<link rel="stylesheet" href="shared/css/base.css">
+<link rel="stylesheet" href="shared/css/books.css">
+<link rel="stylesheet" href="home.css">
+<script defer src="shared/reading-links.js"></script>
+<!-- blocking="render": the script must be listening before the first frame, for the page transition back from a world -->
+<script defer blocking="render" src="home.js"></script>
+</head>
+<body>
+<a class="skip" href="#read">Skip to where to read</a>
+<main>
+
+<div class="acts" id="acts">
+  <header class="mast">
+    <h1>Before Chapter One</h1>
+    <p>Three long webnovels, introduced without spoilers. <span>A webnovel is published online, chapter by chapter.</span></p>
+    <nav aria-label="This page"><a href="#shelf">Novels</a><a href="#read">Where to read</a></nav>
+  </header>
+
+  <!-- The three books. Decorative: every link here is repeated by a text link or a spine below.
+       Books, spines and "Start reading" links all go to the novel's start entry in shared/reading-links.js.
+       home.js reads that file; the addresses written here are for readers without JavaScript and must match it. -->
+  <div class="stage" aria-hidden="true">
+    <div class="stage__pin" id="pin">
+      <div class="holder" data-novel="lotm"><span class="shadow"></span><a class="book book--lotm" data-novel="lotm" href="https://www.webnovel.com/book/lord-of-mysteries_11022733006234505" tabindex="-1">
+        <span class="book__back"></span><span class="book__backin"></span><span class="book__fore"></span><span class="book__top"></span><span class="book__foot"></span>
+        <span class="book__spine"><span class="lotm-sp"><i>Cuttlefish<br>That Loves<br>Diving</i><b><span>Lord of<br>Mysteries</span></b><i>Before<br>Ch. One</i></span></span>
+        <span class="book__page"><span class="book__title">Lord of<br>Mysteries</span><span class="book__now">Now opening Webnovel</span></span>
+        <span class="book__cover"><span class="book__front"><span class="lotm-t">Lord of<br>Mysteries</span><span class="lotm-plate"><img src="shared/img/cover-lotm.webp" width="760" height="1188" alt="" fetchpriority="high"><img src="shared/svg/cover-lotm.svg" width="760" height="1188" alt="" class="foil"></span><span class="lotm-a"><b>Cuttlefish That Loves Diving</b></span><span class="lotm-wear"></span></span><span class="book__hinge"></span><span class="book__inside"></span><span class="book__edge book__edge--side"></span><span class="book__edge book__edge--top"></span><span class="book__edge book__edge--foot"></span></span>
+      </a></div>
+      <div class="holder" data-novel="orv"><span class="shadow"></span><a class="book book--orv" data-novel="orv" href="https://yenpress.com/series/omniscient-reader-s-viewpoint-novel" tabindex="-1">
+        <span class="book__back"></span><span class="book__backin"></span><span class="book__fore"></span><span class="book__top"></span><span class="book__foot"></span>
+        <span class="book__spine"><span class="orv-sp"><i></i><b>Omniscient Reader’s Viewpoint</b><u>singNsong</u></span></span>
+        <span class="book__page"><span class="book__title">Omniscient<br>Reader’s<br>Viewpoint</span><span class="book__now">Now opening Ize Press</span></span>
+        <span class="book__cover"><span class="book__front"><img src="shared/img/cover-orv.webp" width="900" height="1350" alt="" loading="lazy"><img src="shared/svg/cover-orv.svg" width="396" height="594" alt="" loading="lazy"><span class="orv-panel"><b>Omniscient<br>Reader’s<br>Viewpoint</b><span><span>singNsong</span><span>19:00</span></span></span><span class="orv-gloss"></span></span><span class="book__hinge"></span><span class="book__inside"></span><span class="book__edge book__edge--side"></span><span class="book__edge book__edge--top"></span><span class="book__edge book__edge--foot"></span></span>
+      </a></div>
+      <div class="holder" data-novel="ri"><span class="shadow"></span><a class="book book--ri" data-novel="ri" href="https://www.webnovel.com/book/reverend-insanity_7996858406002505" tabindex="-1">
+        <span class="book__back"></span><span class="book__backin"></span><span class="book__fore"></span><span class="book__top"></span><span class="book__foot"></span>
+        <span class="book__spine"><span class="ri-sp"><span class="slip"><b>Reverend Insanity</b></span><span class="zh" lang="zh-Hans">蛊<br>真<br>人</span></span></span>
+        <span class="book__page"><span class="book__title">Reverend<br>Insanity</span><span class="book__now">Now opening Webnovel</span></span>
+        <span class="book__cover"><span class="book__front"><span class="ri-pic"><img src="shared/img/cover-ri.webp" width="900" height="1350" alt="" loading="lazy"><img src="shared/img/cover-ri-cicada.webp" width="640" height="640" alt="" loading="lazy"></span><span class="ri-slip" lang="zh-Hans">蛊<br>真<br>人</span><span class="ri-t"><b>Reverend<br>Insanity</b><span>Gu Zhen Ren</span></span></span><span class="book__inside"></span><span class="book__edge book__edge--side"></span><span class="book__edge book__edge--top"></span><span class="book__edge book__edge--foot"></span></span>
+      </a></div>
+    </div>
+  </div>
+
+  <section class="act act--lotm" id="lotm" data-novel="lotm">
+    <div class="act__text">
+      <h2>Lord of Mysteries</h2>
+      <p class="act__hook">He wakes hurt, in someone else’s body, in a world of factories, airships and secret potions. He has to learn what happened to that man, and whether there is a way home.</p>
+      <div class="act__facts"><p>By Cuttlefish That Loves Diving</p><p>About 1,400 chapters, complete</p><p>Slow at first. Best for readers who like clues that pay off.</p></div>
+      <div class="act__links">
+        <a class="go" href="lotm/index.html">Open Lord of Mysteries</a>
+        <a class="start" data-novel="lotm" href="https://www.webnovel.com/book/lord-of-mysteries_11022733006234505" aria-label="Start reading on Webnovel: Lord of Mysteries">Start reading on Webnovel</a>
+      </div>
+    </div>
+    <p class="folio" aria-hidden="true">i</p>
+  </section>
+
+  <section class="act act--orv" id="orv" data-novel="orv">
+    <div class="act__text">
+      <h2>Omniscient Reader’s Viewpoint</h2>
+      <p class="act__hook">A web novel about the end of the world has one reader left. On his train home from work, its first chapter starts happening.</p>
+      <div class="act__facts"><p>By singNsong</p><p>551 chapters in the main story, complete</p><p>A grim survival game with a dry sense of humour.</p></div>
+      <div class="act__links">
+        <a class="go" href="orv/index.html">Open Omniscient Reader’s Viewpoint</a>
+        <a class="start" data-novel="orv" href="https://yenpress.com/series/omniscient-reader-s-viewpoint-novel" aria-label="Start reading at Ize Press: Omniscient Reader’s Viewpoint">Start reading at Ize Press</a>
+      </div>
+    </div>
+    <p class="folio" aria-hidden="true">ii</p>
+  </section>
+
+  <section class="act act--ri" id="ri" data-novel="ri">
+    <div class="act__text">
+      <h2>Reverend Insanity</h2>
+      <p class="act__hook">After five hundred years, he turns back time and wakes at fifteen, remembering everything. He wants eternal life. He is not the hero.</p>
+      <div class="act__facts"><p>By Gu Zhen Ren</p><p>2,334 chapters, and no ending. It was withdrawn in China in 2019.</p><p>For adult readers who can follow a villain all the way.</p></div>
+      <div class="act__links">
+        <a class="go" href="ri/index.html">Open Reverend Insanity</a>
+        <a class="start" data-novel="ri" href="https://www.webnovel.com/book/reverend-insanity_7996858406002505" aria-label="Start reading on Webnovel: Reverend Insanity">Start reading on Webnovel</a>
+      </div>
+    </div>
+    <p class="folio" aria-hidden="true">iii</p>
+  </section>
+
+  <section class="shelf" id="shelf">
+    <div class="shelf__head">
+      <h2>Three books, to&nbsp;scale</h2>
+      <p>Each spine is as thick as its story is long, counted in chapters. Pick one to start reading.</p>
+    </div>
+    <div class="shelf__row">
+      <a class="slot slot--lotm" data-novel="lotm" href="https://www.webnovel.com/book/lord-of-mysteries_11022733006234505" aria-label="Start reading Lord of Mysteries on Webnovel"><span class="slot__flat book--lotm" aria-hidden="true"><span class="book__spine"><span class="lotm-sp"><i>Cuttlefish<br>That Loves<br>Diving</i><b><span>Lord of<br>Mysteries</span></b><i>Before<br>Ch. One</i></span></span></span><span class="slot__label"><b>Lord of Mysteries</b><br>about 1,400</span></a>
+      <a class="slot slot--orv" data-novel="orv" href="https://yenpress.com/series/omniscient-reader-s-viewpoint-novel" aria-label="Start reading Omniscient Reader’s Viewpoint at Ize Press"><span class="slot__flat book--orv" aria-hidden="true"><span class="book__spine"><span class="orv-sp"><i></i><b>Omniscient Reader’s Viewpoint</b><u>singNsong</u></span></span></span><span class="slot__label"><b>Omniscient Reader’s Viewpoint</b><br>551</span></a>
+      <a class="slot slot--ri" data-novel="ri" href="https://www.webnovel.com/book/reverend-insanity_7996858406002505" aria-label="Start reading Reverend Insanity on Webnovel"><span class="slot__flat book--ri" aria-hidden="true"><span class="book__spine"><span class="ri-sp"><span class="slip"><b>Reverend Insanity</b></span><span class="zh" lang="zh-Hans">蛊<br>真<br>人</span></span></span></span><span class="slot__label"><b>Reverend Insanity</b><br>2,334</span></a>
+    </div>
+    <p class="folio" aria-hidden="true">iv</p>
+  </section>
+</div>
+
+<p class="vh" role="status" id="opening"></p>
+
+<!-- The rows are written by home.js from shared/reading-links.js. To add a link, edit that file only. -->
+<section class="read" id="read">
+  <h2>Where to read</h2>
+  <p class="read__intro">Official sources only. Links open on the publisher’s own site.</p>
+
+  <section class="shelfmark shelfmark--lotm" id="read-lotm">
+    <div class="shelfmark__side"><h3>Lord of Mysteries</h3><p>Finished in Chinese in 2020. The full text is online in English.</p></div>
+    <ul class="rows" data-novel="lotm"></ul>
+    <noscript><p class="nojs"><a href="https://www.webnovel.com/book/lord-of-mysteries_11022733006234505">Start here: the full web novel, on Webnovel</a></p></noscript>
+  </section>
+
+  <section class="shelfmark shelfmark--orv" id="read-orv">
+    <div class="shelfmark__side"><h3>Omniscient Reader’s Viewpoint</h3><p>The English novel is still coming out. We found no official English web version of the full text.</p></div>
+    <ul class="rows" data-novel="orv"></ul>
+    <noscript><p class="nojs"><a href="https://yenpress.com/series/omniscient-reader-s-viewpoint-novel">Start here: the novel, from Ize Press</a></p></noscript>
+  </section>
+
+  <section class="shelfmark shelfmark--ri" id="read-ri">
+    <div class="shelfmark__side"><h3>Reverend Insanity</h3><p>Published online in English by Webnovel. The translation covers every chapter that exists, but the novel was withdrawn in China in 2019 and has no ending.</p></div>
+    <ul class="rows" data-novel="ri"></ul>
+    <noscript><p class="nojs"><a href="https://www.webnovel.com/book/reverend-insanity_7996858406002505">Start here: the web novel, on Webnovel</a></p></noscript>
+  </section>
+</section>
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="foot__name">Before Chapter One</p>
+    <p class="foot__about">An unofficial fan site. It is not connected with the authors or publishers of these novels. The covers are original compositions made for this site, not official covers.</p>
+  </div>
+  <div>
+    <h2>Image credits</h2>
+    <ul>
+      <li>Lord of Mysteries: John Atkinson Grimshaw, <i>Greenock</i>, 1882. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Greenock_by_John_Atkinson_Grimshaw,_1882.jpg">Wikimedia Commons</a>. Cropped, lightened and drawn over.</li>
+      <li>Omniscient Reader’s Viewpoint: “Cosmic Cliffs” in the Carina Nebula. <a href="https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg">NASA, ESA, CSA, STScI</a>. Cropped and drawn over.</li>
+      <li>Reverend Insanity: Wang Mian, <i>A Prunus in the Moonlight</i>, 1300s. <a href="https://clevelandart.org/art/1974.26">The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund 1974.26</a>. CC0. Cropped, darkened and drawn over.</li>
+      <li>These credits cover the scenes on the three novel pages as well as the covers. All other drawings were made for this site.</li>
+    </ul>
+    <h2 class="foot__fonts">Fonts</h2>
+    <p>All used under the SIL Open Font License. Each name opens its licence.</p>
+    <ul class="foot__list">
+      <li><a href="shared/fonts/licences/Besley-OFL.txt">Besley</a></li>
+      <li><a href="shared/fonts/licences/DiplomataSC-OFL.txt">Diplomata SC</a></li>
+      <li><a href="shared/fonts/licences/DoHyeon-OFL.txt">Do Hyeon</a></li>
+      <li><a href="shared/fonts/licences/IBMPlexSansKR-OFL.txt">IBM Plex Sans KR, shipped as Carriage Sans</a></li>
+      <li><a href="shared/fonts/licences/MaShanZheng-OFL.txt">Ma Shan Zheng</a></li>
+      <li><a href="shared/fonts/licences/OldStandardTT-OFL.txt">Old Standard TT</a></li>
+      <li><a href="shared/fonts/licences/YujiBoku-OFL.txt">Yuji Boku</a></li>
+      <li><a href="shared/fonts/licences/ZenOldMincho-OFL.txt">Zen Old Mincho</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
